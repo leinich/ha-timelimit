@@ -1,0 +1,62 @@
+name: "TimeLimit Server"
+version: "2026.12.12-1"
+slug: "timelimit_server"
+description: "Inoffiziell: Selbst gehosteter TimeLimit-Server (Kindersicherung) mit PostgreSQL und Admin-Oberfläche"
+url: "https://codeberg.org/timelimit/timelimit-server"
+arch:
+  - amd64
+  - aarch64
+init: true
+# In der App "Watchdog" einschalten: startet sie nach einem Absturz neu
+watchdog: "tcp://[HOST]:[PORT:8080]"
+startup: application
+boot: auto
+# Datenbank läuft im Container -> für ein konsistentes Backup App kurz anhalten
+backup: cold
+
+# Port 8080: API für die TimeLimit-Apps auf den Geräten
+# (HTTPS bei ssl: true; Zertifikate aus /ssl, z. B. von der Let's-Encrypt-App)
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: "TimeLimit-Server-API (HTTPS bei ssl: true)"
+
+# Admin-Oberfläche in der HA-Seitenleiste
+ingress: true
+ingress_port: 8099
+panel_icon: "mdi:timer-lock-outline"
+panel_title: "TimeLimit Admin"
+panel_admin: true
+
+# /data (privat, persistent) enthält die PostgreSQL-Datenbank
+map:
+  - type: data
+  - type: ssl
+    read_only: true
+
+options:
+  admin_token: ""
+  mail_sender: ""
+  mail_transport: ""
+  mail_imprint: ""
+  mail_whitelist: ""
+  mail_to_log: true
+  disable_signup: false
+  always_pro: true
+  database_url: ""
+  ssl: true
+  certfile: "fullchain.pem"
+  keyfile: "privkey.pem"
+schema:
+  admin_token: "password"
+  mail_sender: "str?"
+  mail_transport: "str?"
+  mail_imprint: "str?"
+  mail_whitelist: "str?"
+  mail_to_log: "bool"
+  disable_signup: "bool"
+  always_pro: "bool"
+  database_url: "str?"
+  ssl: "bool"
+  certfile: "str"
+  keyfile: "str"

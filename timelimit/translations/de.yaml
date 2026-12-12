@@ -1,0 +1,39 @@
+configuration:
+  admin_token:
+    name: Admin-Token
+    description: Passwort für die Admin-API (/admin). Pflichtfeld, lang und zufällig wählen.
+  mail_sender:
+    name: Absender-Adresse
+    description: From-Adresse der Anmelde-Mails, z. B. timelimit@example.com
+  mail_transport:
+    name: Mail-Transport (JSON)
+    description: 'Nodemailer-SMTP-Konfiguration als JSON, z. B. {"host":"smtp.example.com","port":465,"secure":true,"auth":{"user":"u","pass":"p"}}'
+  mail_imprint:
+    name: Impressum
+    description: Text im Fuß der Mails.
+  mail_whitelist:
+    name: Erlaubte Mail-Adressen
+    description: Komma-getrennte Adressen oder Domains. Leer = alle erlaubt.
+  mail_to_log:
+    name: Mails ins Log schreiben
+    description: Anmelde-Codes nicht versenden, sondern im App-Log anzeigen (ohne SMTP nötig).
+  disable_signup:
+    name: Registrierung sperren
+    description: Keine neuen Familien mehr anlegen (nach der Einrichtung aktivieren).
+  always_pro:
+    name: Premium für alle
+    description: Schaltet die Premium-Funktionen für alle Nutzer dieses Servers frei.
+  database_url:
+    name: Externe Datenbank
+    description: Optional postgres://user:pass@host:5432/db. Leer = eingebaute PostgreSQL.
+  ssl:
+    name: HTTPS
+    description: Port 8080 per HTTPS mit Zertifikat aus /ssl betreiben.
+  certfile:
+    name: Zertifikatsdatei
+    description: Dateiname in /ssl, z. B. fullchain.pem (Let's-Encrypt-App).
+  keyfile:
+    name: Schlüsseldatei
+    description: Dateiname in /ssl, z. B. privkey.pem.
+network:
+  8080/tcp: TimeLimit-Server-API (HTTPS bei ssl)

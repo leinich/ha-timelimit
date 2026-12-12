@@ -1,0 +1,127 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TimeLimit server",
+        "data": { "url": "Server address", "verify_ssl": "Verify SSL certificate" },
+        "data_description": { "url": "Address with http:// or https:// and port" }
+      },
+      "register": {
+        "title": "Add Home Assistant as a device",
+        "description": "Open the TimeLimit app on a parent device, choose **Add device** in the overview and enter the five words shown. Home Assistant then appears as a device in the app.",
+        "data": { "register_code": "Code (five words)" }
+      },
+      "parent": {
+        "title": "Allow actions",
+        "description": "To grant time or block categories, Home Assistant acts on behalf of a parent. The password itself is not stored, only a key derived from it.",
+        "data": { "parent_id": "Parent", "password": "TimeLimit password" },
+        "data_description": { "password": "Leave empty for read only." }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to TimeLimit again",
+        "description": "Home Assistant was removed from TimeLimit or the parent password was changed."
+      },
+      "reconfigure": {
+        "title": "Change server address",
+        "data": { "url": "Server address", "verify_ssl": "Verify SSL certificate" }
+      }
+    },
+    "error": {
+      "cannot_connect": "No TimeLimit server answers at this address. Check http/https and the port.",
+      "invalid_url": "The address must start with http:// or https://.",
+      "invalid_code": "The code is wrong or was already used. Create a new one in the app.",
+      "invalid_password": "The password does not match this parent.",
+      "wrong_server": "This server does not know Home Assistant. It must be the same family."
+    },
+    "abort": {
+      "already_configured": "This family is already set up. You can delete the second device \"Home Assistant\" in the TimeLimit app.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "The address was changed.",
+      "wrong_family": "The code belongs to a different family."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TimeLimit options",
+        "data": { "scan_interval": "Update interval", "quick_minutes": "Minutes of the grant button" }
+      }
+    }
+  },
+  "selector": { "parent": { "options": { "read_only": "Read only" } } },
+  "entity": {
+    "binary_sensor": { "usable": { "name": "Usable" } },
+    "button": { "quick_grant": { "name": "Grant {minutes} minutes" } },
+    "sensor": {
+      "used_today": { "name": "Used today" },
+      "used_week": { "name": "Used this week" },
+      "remaining": { "name": "Remaining time" },
+      "extra_time": { "name": "Extra time" },
+      "daily_limit": { "name": "Daily limit" },
+      "limits_disabled_until": { "name": "Limits suspended until" },
+      "status": {
+        "name": "Status",
+        "state": {
+          "available": "Available",
+          "extra_time": "Using extra time",
+          "limits_disabled": "Limits suspended",
+          "blocked": "Blocked",
+          "blocked_time": "Blocked time",
+          "time_over": "Time used up",
+          "session_pause": "Break required"
+        }
+      }
+    },
+    "switch": { "blocked": { "name": "Blocked" } }
+  },
+  "exceptions": {
+    "token_invalid": { "message": "Home Assistant is no longer signed in to the TimeLimit server." },
+    "read_only": { "message": "TimeLimit is set up read only. Set up the integration again with a parent to use actions." },
+    "parent_invalid": { "message": "The parent password was changed in TimeLimit. Sign in to the integration again." },
+    "action_rejected": { "message": "The TimeLimit server rejected the action. Possible reasons: premium is not active or the category was deleted." },
+    "connection_failed": { "message": "Could not reach the TimeLimit server: {error}" },
+    "unknown_category": { "message": "\"{device}\" is not a TimeLimit category." },
+    "unknown_target": { "message": "\"{device}\" is neither a TimeLimit child nor a category." }
+  },
+  "services": {
+    "grant_extra_time": {
+      "name": "Grant extra time",
+      "description": "Grants additional time for one or more categories. Existing extra time is kept.",
+      "fields": {
+        "device_id": { "name": "Category", "description": "Categories that receive time." },
+        "duration": { "name": "Duration", "description": "Additional time, at most 24 hours." },
+        "only_today": { "name": "Only today", "description": "Unused extra time expires at midnight." }
+      }
+    },
+    "set_extra_time": {
+      "name": "Set extra time",
+      "description": "Sets the extra time to a fixed value. 0 removes it.",
+      "fields": {
+        "device_id": { "name": "Category", "description": "Affected categories." },
+        "duration": { "name": "Duration", "description": "New extra time." },
+        "only_today": { "name": "Only today", "description": "Unused extra time expires at midnight." }
+      }
+    },
+    "block_category": {
+      "name": "Block category",
+      "description": "Blocks categories immediately.",
+      "fields": {
+        "device_id": { "name": "Category", "description": "Affected categories." },
+        "duration": { "name": "Duration", "description": "Without a duration the block stays until it is removed." }
+      }
+    },
+    "unblock_category": {
+      "name": "Unblock category",
+      "description": "Removes a block. Time limits still apply.",
+      "fields": { "device_id": { "name": "Category", "description": "Affected categories." } }
+    },
+    "disable_limits": {
+      "name": "Suspend time limits",
+      "description": "Suspends time limits and blocked times for a duration. Usage is not counted during this time.",
+      "fields": {
+        "device_id": { "name": "Child or category", "description": "For a child it applies to all categories." },
+        "duration": { "name": "Duration", "description": "0 puts the limits back in force immediately." }
+      }
+    }
+  }
+}

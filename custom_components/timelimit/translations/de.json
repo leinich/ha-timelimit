@@ -1,0 +1,127 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TimeLimit-Server",
+        "data": { "url": "Server-Adresse", "verify_ssl": "SSL-Zertifikat prüfen" },
+        "data_description": { "url": "Adresse mit http:// oder https:// und Port" }
+      },
+      "register": {
+        "title": "Home Assistant als Gerät hinzufügen",
+        "description": "Öffne die TimeLimit-App auf einem Elterngerät, wähle in der Übersicht **Gerät hinzufügen** und gib hier die fünf angezeigten Wörter ein. Home Assistant erscheint danach als Gerät in der App.",
+        "data": { "register_code": "Code (fünf Wörter)" }
+      },
+      "parent": {
+        "title": "Aktionen erlauben",
+        "description": "Um Zeit freizugeben oder Kategorien zu sperren, handelt Home Assistant im Namen eines Elternteils. Das Passwort selbst wird nicht gespeichert, nur ein daraus abgeleiteter Schlüssel.",
+        "data": { "parent_id": "Elternteil", "password": "TimeLimit-Passwort" },
+        "data_description": { "password": "Bei „Nur lesen“ leer lassen." }
+      },
+      "reauth_confirm": {
+        "title": "TimeLimit neu anmelden",
+        "description": "Home Assistant wurde in TimeLimit entfernt oder das Eltern-Passwort wurde geändert."
+      },
+      "reconfigure": {
+        "title": "Server-Adresse ändern",
+        "data": { "url": "Server-Adresse", "verify_ssl": "SSL-Zertifikat prüfen" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet kein TimeLimit-Server. Prüfe http/https und den Port.",
+      "invalid_url": "Die Adresse muss mit http:// oder https:// beginnen.",
+      "invalid_code": "Der Code ist falsch oder wurde schon benutzt. Erzeuge in der App einen neuen.",
+      "invalid_password": "Das Passwort passt nicht zu diesem Elternteil.",
+      "wrong_server": "Dieser Server kennt Home Assistant nicht. Die Familie muss dieselbe sein."
+    },
+    "abort": {
+      "already_configured": "Diese Familie ist schon eingerichtet. Du kannst das zweite Gerät „Home Assistant“ in der TimeLimit-App löschen.",
+      "reauth_successful": "Die Anmeldung wurde erneuert.",
+      "reconfigure_successful": "Die Adresse wurde geändert.",
+      "wrong_family": "Der Code gehört zu einer anderen Familie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TimeLimit-Optionen",
+        "data": { "scan_interval": "Abrufintervall", "quick_minutes": "Minuten des Freigabe-Tasters" }
+      }
+    }
+  },
+  "selector": { "parent": { "options": { "read_only": "Nur lesen" } } },
+  "entity": {
+    "binary_sensor": { "usable": { "name": "Nutzbar" } },
+    "button": { "quick_grant": { "name": "{minutes} Minuten freigeben" } },
+    "sensor": {
+      "used_today": { "name": "Genutzt heute" },
+      "used_week": { "name": "Genutzt diese Woche" },
+      "remaining": { "name": "Restzeit" },
+      "extra_time": { "name": "Extrazeit" },
+      "daily_limit": { "name": "Tageslimit" },
+      "limits_disabled_until": { "name": "Limits ausgesetzt bis" },
+      "status": {
+        "name": "Status",
+        "state": {
+          "available": "Verfügbar",
+          "extra_time": "Extrazeit läuft",
+          "limits_disabled": "Limits ausgesetzt",
+          "blocked": "Gesperrt",
+          "blocked_time": "Sperrzeit",
+          "time_over": "Zeit aufgebraucht",
+          "session_pause": "Pause nötig"
+        }
+      }
+    },
+    "switch": { "blocked": { "name": "Gesperrt" } }
+  },
+  "exceptions": {
+    "token_invalid": { "message": "Home Assistant ist beim TimeLimit-Server nicht mehr angemeldet." },
+    "read_only": { "message": "TimeLimit ist nur lesend eingerichtet. Richte die Integration mit einem Elternteil neu ein, um Aktionen zu nutzen." },
+    "parent_invalid": { "message": "Das Eltern-Passwort in TimeLimit wurde geändert. Melde die Integration neu an." },
+    "action_rejected": { "message": "Der TimeLimit-Server hat die Aktion abgelehnt. Mögliche Gründe: Premium ist nicht aktiv oder die Kategorie wurde gelöscht." },
+    "connection_failed": { "message": "TimeLimit-Server nicht erreichbar: {error}" },
+    "unknown_category": { "message": "„{device}“ ist keine TimeLimit-Kategorie." },
+    "unknown_target": { "message": "„{device}“ ist weder ein TimeLimit-Kind noch eine Kategorie." }
+  },
+  "services": {
+    "grant_extra_time": {
+      "name": "Extrazeit freigeben",
+      "description": "Gibt zusätzliche Zeit für eine oder mehrere Kategorien frei. Vorhandene Extrazeit bleibt erhalten.",
+      "fields": {
+        "device_id": { "name": "Kategorie", "description": "Kategorien, die Zeit erhalten." },
+        "duration": { "name": "Dauer", "description": "Zusätzliche Zeit, höchstens 24 Stunden." },
+        "only_today": { "name": "Nur heute", "description": "Nicht genutzte Extrazeit verfällt um Mitternacht." }
+      }
+    },
+    "set_extra_time": {
+      "name": "Extrazeit setzen",
+      "description": "Setzt die Extrazeit auf einen festen Wert. 0 entfernt sie.",
+      "fields": {
+        "device_id": { "name": "Kategorie", "description": "Betroffene Kategorien." },
+        "duration": { "name": "Dauer", "description": "Neuer Wert der Extrazeit." },
+        "only_today": { "name": "Nur heute", "description": "Nicht genutzte Extrazeit verfällt um Mitternacht." }
+      }
+    },
+    "block_category": {
+      "name": "Kategorie sperren",
+      "description": "Sperrt Kategorien sofort.",
+      "fields": {
+        "device_id": { "name": "Kategorie", "description": "Betroffene Kategorien." },
+        "duration": { "name": "Dauer", "description": "Ohne Angabe gilt die Sperre, bis sie aufgehoben wird." }
+      }
+    },
+    "unblock_category": {
+      "name": "Kategorie entsperren",
+      "description": "Hebt eine Sperre auf. Zeitlimits gelten weiter.",
+      "fields": { "device_id": { "name": "Kategorie", "description": "Betroffene Kategorien." } }
+    },
+    "disable_limits": {
+      "name": "Zeitlimits aussetzen",
+      "description": "Setzt Zeitlimits und Sperrzeiten für eine Dauer aus. In dieser Zeit wird keine Nutzung gezählt.",
+      "fields": {
+        "device_id": { "name": "Kind oder Kategorie", "description": "Bei einem Kind gilt es für alle Kategorien." },
+        "duration": { "name": "Dauer", "description": "0 setzt die Limits sofort wieder in Kraft." }
+      }
+    }
+  }
+}

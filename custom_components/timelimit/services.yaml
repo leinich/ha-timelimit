@@ -1,0 +1,51 @@
+grant_extra_time:
+  fields:
+    device_id: &category
+      required: true
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: timelimit
+              model: TimeLimit Category
+    duration: &duration
+      required: true
+      default:
+        minutes: 30
+      selector:
+        duration:
+    only_today: &only_today
+      default: true
+      selector:
+        boolean:
+set_extra_time:
+  fields:
+    device_id: *category
+    duration: *duration
+    only_today: *only_today
+block_category:
+  fields:
+    device_id: *category
+    duration:
+      selector:
+        duration:
+          enable_day: true
+unblock_category:
+  fields:
+    device_id: *category
+disable_limits:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: timelimit
+    duration:
+      required: true
+      default:
+        minutes: 30
+      selector:
+        duration:
+          enable_day: true

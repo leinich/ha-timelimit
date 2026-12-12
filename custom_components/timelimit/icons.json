@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "usable": { "default": "mdi:lock", "state": { "on": "mdi:play-circle-outline" } }
+    },
+    "button": { "quick_grant": { "default": "mdi:timer-plus-outline" } },
+    "sensor": {
+      "used_today": { "default": "mdi:timer-outline" },
+      "used_week": { "default": "mdi:calendar-week" },
+      "remaining": { "default": "mdi:timer-sand" },
+      "extra_time": { "default": "mdi:timer-plus-outline" },
+      "daily_limit": { "default": "mdi:timer-lock-outline" },
+      "limits_disabled_until": { "default": "mdi:lock-open-variant-outline" },
+      "status": { "default": "mdi:information-outline" }
+    },
+    "switch": {
+      "blocked": { "default": "mdi:lock-open-outline", "state": { "on": "mdi:lock" } }
+    }
+  },
+  "services": {
+    "grant_extra_time": { "service": "mdi:timer-plus-outline" },
+    "set_extra_time": { "service": "mdi:timer-edit-outline" },
+    "block_category": { "service": "mdi:lock" },
+    "unblock_category": { "service": "mdi:lock-open-outline" },
+    "disable_limits": { "service": "mdi:timer-off-outline" }
+  }
+}
