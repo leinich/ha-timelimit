@@ -34,7 +34,20 @@ if [[ -z "$DATABASE_URL_OPT" ]]; then
   chown -R postgres:postgres "$PGDATA" /run/postgresql
   chmod 700 "$PGDATA"
 
-  if [[ ! -f "$PGDATA/PG_VERSION" ]]; then
+  # Die Datenbank in /data bleibt bei Updates erhalten. Sie wird nur angelegt, wenn der
+  # Ordner leer ist, und nie überschrieben.
+  PG_BIN_MAJOR="$(postgres --version | sed -E 's/[^0-9]*([0-9]+).*/\1/')"
+  if [[ -f "$PGDATA/PG_VERSION" ]]; then
+    PG_DATA_MAJOR="$(cat "$PGDATA/PG_VERSION")"
+    if [[ "$PG_DATA_MAJOR" != "$PG_BIN_MAJOR" ]]; then
+      log "FEHLER: Die Datenbank stammt von PostgreSQL $PG_DATA_MAJOR, diese Version enthält $PG_BIN_MAJOR."
+      log "        Die Daten bleiben unverändert. Bitte die vorherige Version der App wieder installieren."
+      exit 1
+    fi
+  elif [[ -n "$(ls -A "$PGDATA")" ]]; then
+    log "FEHLER: $PGDATA enthält Dateien, aber keine gültige Datenbank. Es wird nichts überschrieben."
+    exit 1
+  else
     log "Initialisiere neue PostgreSQL-Datenbank in $PGDATA ..."
     su-exec postgres initdb -D "$PGDATA" --encoding=UTF8 --locale=C.UTF-8 \
       --auth-local=trust --auth-host=trust >/dev/null
@@ -60,6 +73,24 @@ HBA
     su-exec postgres psql -qc "CREATE DATABASE timelimit OWNER timelimit ENCODING 'UTF8' TEMPLATE template0"
   fi
   export DATABASE_URL="postgres://timelimit:timelimit@127.0.0.1:5432/timelimit"
+
+  # Sicherung vor jedem Start, also auch vor den Datenbank-Änderungen einer neuen
+  # Server-Version. Die letzten 5 bleiben in /data/backup.
+  if su-exec postgres psql -d timelimit -tAc "SELECT 1 FROM pg_tables WHERE schemaname='public' LIMIT 1" | grep -q 1; then
+    mkdir -p /data/backup
+    DUMP="/data/backup/timelimit-$(date +%Y%m%d-%H%M%S).sql.gz"
+    if su-exec postgres pg_dump -d timelimit | gzip > "$DUMP.tmp"; then
+      mv "$DUMP.tmp" "$DUMP"
+      chmod 600 "$DUMP"
+      log "Datenbank gesichert: $DUMP"
+      ls -1t /data/backup/timelimit-*.sql.gz | tail -n +6 | xargs -r rm -f --
+    else
+      rm -f "$DUMP.tmp"
+      log "FEHLER: Sicherung der Datenbank fehlgeschlagen. Start abgebrochen, Daten unverändert."
+      su-exec postgres pg_ctl -D "$PGDATA" -m fast -w stop
+      exit 1
+    fi
+  fi
 else
   log "Nutze externe Datenbank aus Option 'database_url'."
   export DATABASE_URL="$DATABASE_URL_OPT"

@@ -1,5 +1,5 @@
 name: "TimeLimit Server"
-version: "2026.12.12-1"
+version: "2026.12.13-1"
 slug: "timelimit_server"
 description: "Inoffiziell: Selbst gehosteter TimeLimit-Server (Kindersicherung) mit PostgreSQL und Admin-Oberfläche"
 url: "https://codeberg.org/timelimit/timelimit-server"

@@ -37,6 +37,8 @@ RUN git clone https://codeberg.org/timelimit/timelimit-server-ui.git . \
 
 # ---------- Stage 3: Laufzeit ----------
 FROM node:24-alpine
+# PostgreSQL bleibt bei Version 17: Ein Wechsel der Hauptversion braucht eine Umstellung
+# der Daten. run.sh startet in dem Fall nicht und lässt die Datenbank unverändert.
 RUN apk upgrade --no-cache && apk add --no-cache bash jq su-exec nginx postgresql17 postgresql17-contrib openssl \
  && mkdir -p /run/postgresql /run/nginx \
  && chown postgres:postgres /run/postgresql \

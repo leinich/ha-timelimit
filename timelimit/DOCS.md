@@ -83,10 +83,20 @@ eintragen, aber ohne `index.html` am Ende, z. B.
 Als Token den `admin_token` eintragen. (nginx setzt den Token für `/admin` ohnehin
 selbst ein, die Seite ist nur für HA-Admins sichtbar.)
 
-## Backup
+## Daten und Updates
 
-`backup: cold` → die App wird für HA-Backups kurz angehalten, damit die Datenbank
-konsistent gesichert wird.
+Die eingebaute Datenbank liegt in `/data/postgres` und bleibt bei Updates erhalten.
+
+- Vor jedem Start, also auch vor den Datenbank-Änderungen einer neuen Server-Version,
+  sichert die App die Datenbank nach `/data/backup`. Die letzten 5 Sicherungen bleiben.
+- Die Datenbank wird nur in einem leeren Ordner neu angelegt, nie überschrieben.
+- Passt die Datenbank nicht zur enthaltenen PostgreSQL-Version (derzeit 17), startet die
+  App nicht und lässt die Daten unverändert. Dann die vorherige Version wieder installieren.
+- `backup: cold`: Für HA-Backups wird die App kurz angehalten, damit die Sicherung
+  vollständig ist. Beim Update im Dialog **Backup erstellen** angehakt lassen.
+
+Die Daten gehen verloren, wenn die App **deinstalliert** wird, und eine über ein anderes
+Repository installierte App hat eigene, leere Daten.
 
 ## Externe Datenbank
 

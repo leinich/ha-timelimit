@@ -22,3 +22,10 @@ keiner Verbindung zu ihm.
 Wer ein fertig gebautes Docker-Image weitergibt, verbreitet damit auch den Server und die
 Admin-Oberfläche und muss deren Lizenzen einhalten, also insbesondere die Lizenztexte
 beilegen und den passenden Quellcode zugänglich machen.
+
+## App-Symbol
+
+`timelimit/icon.png` und `timelimit/logo.png` sind aus dem Symbol der App
+TimeLimit.io erstellt, Copyright (C) Jonas Lochmann, GPL-3.0, bezogen über
+[F-Droid](https://f-droid.org/en/packages/io.timelimit.android.aosp.direct/).
+Verkleinert und für `logo.png` um den Schriftzug „TimeLimit Server“ ergänzt.
