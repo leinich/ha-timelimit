@@ -25,7 +25,8 @@ beilegen und den passenden Quellcode zugänglich machen.
 
 ## App-Symbol
 
-`timelimit/icon.png` und `timelimit/logo.png` sind aus dem Symbol der App
+`timelimit/icon.png`, `timelimit/logo.png` und die Bilder in
+`custom_components/timelimit/brand/` sind aus dem Symbol der App
 TimeLimit.io erstellt, Copyright (C) Jonas Lochmann, GPL-3.0, bezogen über
 [F-Droid](https://f-droid.org/en/packages/io.timelimit.android.aosp.direct/).
-Verkleinert und für `logo.png` um den Schriftzug „TimeLimit Server“ ergänzt.
+Verkleinert und für die Logos um den Schriftzug „TimeLimit“ bzw. „TimeLimit Server“ ergänzt.
