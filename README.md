@@ -118,19 +118,18 @@ actions:
 Weitere Beispiele für Dashboards und Automationen in der
 [Anleitung der Integration](custom_components/timelimit/README.md#beispiele).
 
-## 🏗️ Aufbau
+## 🧱 Aufbau
 
 ```mermaid
-flowchart LR
-    K[📱 Kinderhandys] -- HTTPS --> N
-    E[📱 Elternhandys] -- HTTPS --> N
+flowchart TB
+    K[Kinderhandys] & E[Elternhandys] -- HTTPS --> N
     subgraph App["Home Assistant App"]
         N[nginx] --> S[TimeLimit-Server]
-        S --> P[(PostgreSQL)]
         A[Admin-Oberfläche] --> S
+        S --> P[(PostgreSQL)]
     end
-    I[📊 Integration] -- Sync-API --> N
-    I --> HA[Sensoren · Taster · Aktionen]
+    I[Integration] -- Sync-API --> N
+    I --> HA[Sensoren, Taster, Aktionen]
 ```
 
 ## 🔄 Updates
